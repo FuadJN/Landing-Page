@@ -1,0 +1,47 @@
+import React, { useState } from "react";
+import { gallery } from "../Data/data";
+import { Card } from "./Card";
+
+export function Products() {
+  const [activeTab, setActiveTab] = useState("France");
+
+  const filteredData = gallery.filter((data) => data.country === activeTab);
+
+  return (
+    <section className="max-w-7xl mx-auto px-4 py-8 md:py-16">
+      <div className="flex flex-col md:flex-row justify-between items-center mb-8 md:mb-10 gap-6">
+        <h2 className="text-[32px] md:text-[40px] font-medium leading-[110%] text-[#2C2D35]">
+          Репродукции
+        </h2>
+
+        <div className="flex flex-wrap justify-center gap-4">
+          {["France", "Germany", "England"].map((cnt) => (
+            <button
+              key={cnt}
+              onClick={() => setActiveTab(cnt)}
+              className={`px-5 md:px-6 py-2 rounded-full text-sm font-medium transition ${
+                activeTab === cnt
+                  ? "bg-[#376B44] text-white"
+                  : "bg-[#D4E8D9] text-[#2C2D35] hover:bg-[#C2DBC9] cursor-pointer"
+              }`}
+            >
+              {cnt === "France"
+                ? "Франция"
+                : cnt === "Germany"
+                  ? "Германия"
+                  : "Англия"}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 justify-items-center">
+        {filteredData.map((item) => (
+          <Card key={item.id} item={item} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default Products;
